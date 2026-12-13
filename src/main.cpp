@@ -50,21 +50,6 @@ long long division(long long a , long long b) {
 	return a / b;
 }
 
-void erreurOperateur() {
-	cout << "Erreur opérateur inconnu !" << endl;
-	cout << "Veuuillez choisir un nouvelle opérateur : ";
-}
-
-double siDivision0() {
-	double b;
-	cout << "Erreur : division par zéro impossible." << endl;
-	cout << "Veuillez taper de nouvelles valeur" << endl;
-	cout << "Deuxième nombre : ";
-	cin >> b;
-}
-
-
-
 string operateur;
 
 int main() {
@@ -129,7 +114,10 @@ int main() {
 			cout << "Deuxième nombre : ";
 			cin >> b;
 			while (b == 0) {
-				siDivision0();
+				cout << "Erreur : division par zéro impossible." << endl;
+				cout << "Veuillez taper de nouvelles valeur" << endl;
+				cout << "Deuxième nombre : ";
+				cin >> b;
 			}
 			cout << "Résultat : " << division(a , b) << endl;
 			cout << "Voulez-vous continuer ? " << endl;
@@ -141,11 +129,13 @@ int main() {
 
 		}
 		else {
-			erreurOperateur();
+			cout << "Erreur opérateur inconnu !" << endl;
+			cout << "Veuuillez choisir un nouvelle opérateur : ";
 			cin >> operateur;
 		}
 		
 	}
+	// "Bonjour"
 
     return 0;
 }
