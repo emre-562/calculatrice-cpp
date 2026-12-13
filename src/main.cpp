@@ -1,5 +1,6 @@
 #include <iostream>
 #include <string>
+#include <cmath> // importe des outils comme la racine carré , puissance , valeur absolue
 using namespace std;
 
 double addition(int a , int b) {
@@ -50,7 +51,48 @@ long long division(long long a , long long b) {
 	return a / b;
 }
 
-string operateur;
+double division0() {
+	double nombre;
+	cout << "Erreur : division par zéro impossible." << endl;
+	cout << "Veuillez taper de nouvelles valeurs" << endl;
+	cout << "Deuxième nombre : ";
+	cin >> nombre;
+	return nombre;
+}
+
+double saisirNombre(int numero) {
+	double nombre;
+
+	if (numero == 1) {
+		cout << "Première valeur : ";
+	}
+	else {
+		cout << "Deuxième valeur : ";
+	}
+	cin >> nombre;
+	return nombre;
+}
+
+double calculer (double a , double b , string operateur) {
+	if (operateur == "addition") {
+		addition(a , b);
+	}
+	else if (operateur == "soustraction") {
+		soustraction(a , b);
+	}
+	else if (operateur == "multiplication") {
+		multiplication(a , b);
+	}
+	else if (operateur == "division") {
+		division(a , b);
+	}
+	else {
+		cout << "Erreur opérateur inconnu !" << endl;
+		cout << "Veuuillez choisir un nouvelle opérateur : ";
+		cin >> operateur;
+	}
+
+}
 
 int main() {
     cout << "==============================" << endl;
@@ -58,6 +100,7 @@ int main() {
     cout << "==============================" << endl;
 
 	cout << "Choisissez une opération : " << endl;
+	string operateur;
 	cin >>  operateur;
 	string condition = "oui";
 	double a;
@@ -66,11 +109,9 @@ int main() {
 
 	while (condition == "oui") {
 		if (operateur == "addition") {
-			cout << "Vous avez choisie l'opérateur addion +" << endl;
-			cout << "Premier nombre : ";
-			cin >> a;
-			cout << "Deuxième nombre : ";
-			cin >> b;
+			cout << "Vous avez choisi l'opérateur addition +" << endl;
+			a = saisirNombre(1);
+			b = saisirNombre(2);
 			cout << "Resultat : " << addition (a , b) << endl;
 			cout << "Voulez-vous continuer ? ";
 			cin >> condition;
@@ -80,11 +121,9 @@ int main() {
 			}
 		}
 		else if(operateur == "soustraction") {
-			cout << "Vous avez choisie l'opérateur soustraction -" << endl;
-			cout << "Premier nombre : ";
-			cin >> a;
-			cout << "Deuxième nombre : ";
-			cin >> b;
+			cout << "Vous avez choisi l'opérateur soustraction -" << endl;
+			a = saisirNombre(1);
+			b = saisirNombre(2);
 			cout << "Resultat : " << soustraction(a , b) << endl;
 			cout << "Voulez-vous continuer ? " << endl;
 			cin >> condition;
@@ -94,11 +133,9 @@ int main() {
 			}
 		}
 		else if(operateur == "multiplication") {
-			cout << "Vous avez choisie l'opérateur multiplication *" << endl;
-			cout << "Premier nombre : ";
-			cin >> a;
-			cout << "Deuxième nombre : ";
-			cin >> b;
+			cout << "Vous avez choisi l'opérateur multiplication *" << endl;
+			a = saisirNombre(1);
+			b = saisirNombre(2);
 			cout << "Resultat : " << multiplication(a , b) << endl;
 			cout << "Voulez-vous continuer ? " << endl;
 			cin >> condition;
@@ -108,16 +145,11 @@ int main() {
 			}
 		}
 		else if(operateur == "division") {
-			cout << "Vous avez choisie l'opérateur division /" << endl;
-			cout << "Premier nombre : ";
-			cin >> a;
-			cout << "Deuxième nombre : ";
-			cin >> b;
+			cout << "Vous avez choisi l'opérateur division /" << endl;
+			a = saisirNombre(1);
+			b = saisirNombre(2);
 			while (b == 0) {
-				cout << "Erreur : division par zéro impossible." << endl;
-				cout << "Veuillez taper de nouvelles valeur" << endl;
-				cout << "Deuxième nombre : ";
-				cin >> b;
+				b = division0();
 			}
 			cout << "Résultat : " << division(a , b) << endl;
 			cout << "Voulez-vous continuer ? " << endl;
@@ -126,17 +158,13 @@ int main() {
 				cout << "Choisissez un opérateur : ";
 				cin >> operateur;
 			}
-
 		}
 		else {
 			cout << "Erreur opérateur inconnu !" << endl;
 			cout << "Veuuillez choisir un nouvelle opérateur : ";
 			cin >> operateur;
-		}
-		
+		}	
 	}
-	// "Bonjour"
-	// calculatrice
 
     return 0;
 }
