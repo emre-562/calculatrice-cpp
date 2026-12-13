@@ -75,24 +75,37 @@ double saisirNombre(int numero) {
 
 double calculer (double a , double b , string operateur) {
 	if (operateur == "addition") {
-		addition(a , b);
+		return addition(a , b);
 	}
 	else if (operateur == "soustraction") {
-		soustraction(a , b);
+		return soustraction(a , b);
 	}
 	else if (operateur == "multiplication") {
-		multiplication(a , b);
+		return multiplication(a , b);
 	}
 	else if (operateur == "division") {
-		division(a , b);
+		return division(a , b);
 	}
 	else {
-		cout << "Erreur opérateur inconnu !" << endl;
-		cout << "Veuuillez choisir un nouvelle opérateur : ";
-		cin >> operateur;
+		cout << "Erreur : opérateur inconnue !" << endl;
+		return 0;
 	}
-
 }
+
+	double afficherOperateur(double chiffre) {
+		if (chiffre == 1) {
+			cout << "Vous avez choisi l'opérateur addition +" << endl;
+		}
+		else if (chiffre == 2) {
+			cout << "Vous avez choisi l'opérateur soustraction -" << endl;
+		}
+		else if (chiffre == 3) {
+			cout << "Vous avez choisi l'opérateur multiplication *" << endl;
+		}
+		else if (chiffre == 4) {
+			cout << "Vous avez choisi l'opérateur division /" << endl;
+		}
+	}
 
 int main() {
     cout << "==============================" << endl;
@@ -109,10 +122,11 @@ int main() {
 
 	while (condition == "oui") {
 		if (operateur == "addition") {
-			cout << "Vous avez choisi l'opérateur addition +" << endl;
+			afficherOperateur(1);
 			a = saisirNombre(1);
 			b = saisirNombre(2);
-			cout << "Resultat : " << addition (a , b) << endl;
+			double resultat = calculer(a , b , operateur);
+			cout << "Resultat : " << resultat << endl;
 			cout << "Voulez-vous continuer ? ";
 			cin >> condition;
 			if (condition == "oui") {
@@ -121,10 +135,11 @@ int main() {
 			}
 		}
 		else if(operateur == "soustraction") {
-			cout << "Vous avez choisi l'opérateur soustraction -" << endl;
+			afficherOperateur(2);
 			a = saisirNombre(1);
 			b = saisirNombre(2);
-			cout << "Resultat : " << soustraction(a , b) << endl;
+			double resultat = calculer(a , b , operateur);
+			cout << "Resultat : " << resultat << endl;
 			cout << "Voulez-vous continuer ? " << endl;
 			cin >> condition;
 			if (condition == "oui") {
@@ -133,10 +148,11 @@ int main() {
 			}
 		}
 		else if(operateur == "multiplication") {
-			cout << "Vous avez choisi l'opérateur multiplication *" << endl;
+			afficherOperateur(3);
 			a = saisirNombre(1);
 			b = saisirNombre(2);
-			cout << "Resultat : " << multiplication(a , b) << endl;
+			double resultat = calculer(a , b , operateur);
+			cout << "Resultat : " << resultat << endl;
 			cout << "Voulez-vous continuer ? " << endl;
 			cin >> condition;
 			if (condition == "oui") {
@@ -145,13 +161,14 @@ int main() {
 			}
 		}
 		else if(operateur == "division") {
-			cout << "Vous avez choisi l'opérateur division /" << endl;
+			afficherOperateur(4);
 			a = saisirNombre(1);
 			b = saisirNombre(2);
 			while (b == 0) {
 				b = division0();
 			}
-			cout << "Résultat : " << division(a , b) << endl;
+			double resultat = calculer(a , b , operateur);
+			cout << "Resultat : " << resultat << endl;
 			cout << "Voulez-vous continuer ? " << endl;
 			cin >> condition;
 			if (condition == "oui") {
