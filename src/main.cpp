@@ -3,6 +3,8 @@
 #include <cmath> // importe des outils comme la racine carré , puissance , valeur absolue
 using namespace std;
 
+//petit test
+
 double addition(int a , int b) {
 	return a + b;
 }
@@ -51,6 +53,10 @@ long long division(long long a , long long b) {
 	return a / b;
 }
 
+double puissance(double a , double b) {
+	return pow(a , b);
+}
+
 double division0() {
 	double nombre;
 	cout << "Erreur : division par zéro impossible." << endl;
@@ -86,13 +92,16 @@ double calculer (double a , double b , string operateur) {
 	else if (operateur == "division") {
 		return division(a , b);
 	}
+	else if (operateur == "puissance") {
+		return puissance(a , b);
+	}
 	else {
 		cout << "Erreur : opérateur inconnue !" << endl;
 		return 0;
 	}
 }
 
-	double afficherOperateur(double chiffre) {
+	void afficherOperateur(int chiffre) {
 		if (chiffre == 1) {
 			cout << "Vous avez choisi l'opérateur addition +" << endl;
 		}
@@ -104,6 +113,9 @@ double calculer (double a , double b , string operateur) {
 		}
 		else if (chiffre == 4) {
 			cout << "Vous avez choisi l'opérateur division /" << endl;
+		}
+		else if (chiffre == 5) {
+			cout << "Vous avez choisi l'opérateur puissance ^" << endl;
 		}
 	}
 
@@ -174,6 +186,19 @@ int main() {
 			if (condition == "oui") {
 				cout << "Choisissez un opérateur : ";
 				cin >> operateur;
+			}
+		}
+		else if (operateur == "puissance") {
+			afficherOperateur(5);
+			a = saisirNombre(1);
+			b = saisirNombre(2);
+			double resultat = calculer(a , b , operateur);
+			cout << "Resultat : " << resultat << endl;
+			cout << "Voulez-vous continuer ? " << endl;
+			cin >> condition;
+			if (condition == "oui") {
+					cout << "Choisissez un opérateur : ";
+					cin >> operateur;
 			}
 		}
 		else {
